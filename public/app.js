@@ -9,8 +9,11 @@ const store = {
   del(k) { try { localStorage.removeItem(k); } catch {} },
 };
 
-// Në aplikacionin e telefonit, adresa e serverit vendoset te window.MURLAN_SERVER.
+// Në aplikacionin e telefonit, config.js vendos adresën e serverit (MURLAN_SERVER)
+// dhe adresën e faqes që u dërgohet shokëve (MURLAN_WEB). Në faqen e zakonshme janë bosh.
 const SERVER = window.MURLAN_SERVER || ((location.protocol === 'https:' ? 'wss://' : 'ws://') + location.host);
+const WEB = window.MURLAN_WEB || location.origin;
+const IN_APP = !!window.MURLAN_SERVER;
 
 let ws = null, retry = 0, st = null, sel = [], deadlineAt = 0, pending = null;
 let sess = store.get('murlan.sess');
@@ -41,7 +44,7 @@ function onMsg(m) {
   if (m.t === 'joined') {
     sess = { code: m.code, token: m.token };
     store.set('murlan.sess', sess);
-    try { history.replaceState(null, '', '/?r=' + m.code); } catch {}
+    if (!IN_APP) try { history.replaceState(null, '', '/?r=' + m.code); } catch {}
   } else if (m.t === 'resumeFail') {
     sess = null; st = null; store.del('murlan.sess');
     render();
@@ -84,7 +87,7 @@ function render() {
 }
 
 function renderLobby() {
-  const r = st.room, link = location.origin + '/?r=' + r.code;
+  const r = st.room, link = WEB + '/?r=' + r.code;
   $('lcode').textContent = r.code;
   $('bShare').hidden = !navigator.share;
   $('slots').innerHTML = r.seats.map((s, i) => s
@@ -228,7 +231,7 @@ function leave() {
   send({ t: 'leave' });
   sess = null; st = null; sel = [];
   store.del('murlan.sess');
-  try { history.replaceState(null, '', '/'); } catch {}
+  if (!IN_APP) try { history.replaceState(null, '', '/'); } catch {}
   render();
 }
 $('bLeave1').addEventListener('click', leave);

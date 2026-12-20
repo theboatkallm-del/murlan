@@ -21,6 +21,8 @@ const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; ch
 const server = http.createServer(async (req, res) => {
   const { pathname } = new URL(req.url, 'http://localhost');
   if (pathname === '/health') { res.writeHead(200, { 'content-type': 'text/plain' }); return res.end('ok'); }
+  // Në faqen e zakonshme config.js është bosh; aplikacioni i telefonit ka versionin e vet.
+  if (pathname === '/config.js') { res.writeHead(200, { 'content-type': 'text/javascript; charset=utf-8' }); return res.end('// faqja e zakonshme\n'); }
   const rel = FILES[pathname];
   if (!rel) { res.writeHead(404, { 'content-type': 'text/plain; charset=utf-8' }); return res.end('Nuk u gjet'); }
   try {

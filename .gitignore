@@ -1,2 +1,6 @@
 node_modules/
 .claude/
+mobile/www/
+mobile/android/
+mobile/ios/
+mobile/assets/logo.png

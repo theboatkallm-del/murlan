@@ -46,6 +46,18 @@ Kujdes: në planin falas të Render serveri fle pas 15 minutash pa lojtarë. Hap
 
 Funksionon njësoj edhe në Railway, Fly.io ose çdo shërbim që nis `npm start` dhe jep portin te `PORT`.
 
-## Hapi tjetër: aplikacioni për telefon
+## Aplikacioni Android
 
-Faqja në `public/` do të mbështillet me Capacitor për Android dhe iOS. Në aplikacion, adresa e serverit vendoset te `window.MURLAN_SERVER`, p.sh. `wss://murlan.onrender.com`.
+Dosja `mobile/` e mbështjell faqen e lojës me Capacitor. Aplikacioni lidhet me serverin në internet.
+
+1. Te `mobile/server.json` vendos adresën e serverit, p.sh. `"url": "https://murlan.onrender.com"`.
+2. Ngarkoje te GitHub. Skedari `.github/workflows/android.yml` e ndërton APK-në vetë te GitHub.
+3. Te skeda **Actions** hap ndërtimin e fundit. Poshtë, te **Artifacts**, shkarko `murlan-apk`. Brenda është `app-debug.apk`, që instalohet në telefon.
+
+| Skedari | Çfarë bën |
+|---|---|
+| `mobile/capacitor.config.json` | Emri i aplikacionit dhe identifikuesi `al.lojamurlan.app` |
+| `mobile/build-www.mjs` | Kopjon faqen dhe shkruan `config.js` me adresën e serverit |
+| `mobile/assets/logo.svg` | Ikona; kthehet në PNG dhe në të gjitha madhësitë gjatë ndërtimit |
+
+Për Google Play duhet më vonë një version i nënshkruar (`.aab`) me çelësin tënd.

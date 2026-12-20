@@ -1,0 +1,8 @@
+{
+  "appId": "al.lojamurlan.app",
+  "appName": "Murlan",
+  "webDir": "www",
+  "android": {
+    "backgroundColor": "#5e0a0e"
+  }
+}

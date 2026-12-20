@@ -4,6 +4,10 @@ import { Room, TIMES } from '../server/room.js';
 import * as R from '../shared/rules.js';
 
 for (const k of Object.keys(TIMES)) TIMES[k] = 0;
+// Në Windows setTimeout(0) zgjat ~15 ms; në test e zëvendësojmë me setImmediate.
+const realSet = globalThis.setTimeout, realClear = globalThis.clearTimeout;
+globalThis.setTimeout = (fn, ms, ...a) => ms ? realSet(fn, ms, ...a) : { imm: setImmediate(fn, ...a) };
+globalThis.clearTimeout = t => t && t.imm ? clearImmediate(t.imm) : realClear(t);
 
 // Kontrolle të rregullave
 const c = ids => R.classify(ids);
