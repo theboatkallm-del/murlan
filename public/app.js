@@ -110,8 +110,10 @@ function seatHTML(i) {
   else if (g.phase === 'swap' && g.swap?.win === i) bub = 'Po zgjedh letrën…';
   else if (g.passed[i] && g.top) bub = 'Pas';
   else if (!s.bot && !s.connected) bub = 'Shkëputur';
-  const backs = Array.from({ length: Math.min(n, 8) }, () => '<div class="back"></div>').join('');
-  return `<div class="av ${s.bot ? 'bot' : ''}">${esc(s.name[0])}</div><div class="nm">${esc(s.name)}<small>${g.scores[i]} pikë</small></div><div class="backs">${backs}</div><div class="cnt">${n} letra</div><div class="bub">${bub}</div>`;
+  const stack = n
+    ? `<div class="stack" role="img" aria-label="${n} letra">${'<i></i>'.repeat(Math.min(n, 3))}<b>${n}</b></div>`
+    : `<div class="stack done" role="img" aria-label="pa letra"><b>✓</b></div>`;
+  return `<div class="who"><div class="av ${s.bot ? 'bot' : ''}">${esc(s.name[0])}</div><div class="nm"><span>${esc(s.name)}</span><small>${g.scores[i]} pikë</small></div></div>${stack}<div class="bub">${bub}</div>`;
 }
 
 function selState() {
